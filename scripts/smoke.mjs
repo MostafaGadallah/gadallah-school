@@ -154,8 +154,19 @@ try {
     children.json && children.json.data
   );
 
+  const parentRoster = await call('GET', `/classes/${classA.id}/students`, { token: hany });
+  check('parent cannot read the class roster (403)', parentRoster.status === 403, parentRoster.status);
+
   const parentBrowse = await call('GET', '/students', { token: hany });
   check('parent cannot browse the student list (403)', parentBrowse.status === 403, parentBrowse.status);
+
+  const ownChild = await call('GET', `/students/${adamStudent ? adamStudent.student_id : 1}`, { token: hany });
+  const otherChild = await call('GET', `/students/${ziadStudent.student_id}`, { token: hany });
+  check(
+    'parent can read their own child and nobody else (200 / 403)',
+    ownChild.status === 200 && otherChild.status === 403,
+    { own: ownChild.status, other: otherChild.status }
+  );
 
   // --- fees ----------------------------------------------------------------
   const parentInvoices = await call('GET', '/finance/invoices', { token: hany });
