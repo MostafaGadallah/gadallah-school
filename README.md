@@ -12,7 +12,7 @@ cp .env.example .env
 npm run migrate     # tables + the baseline roles and permissions
 npm run seed        # demo school so you can click around
 npm start           # http://localhost:4000
-npm run smoke       # 47 end-to-end checks on a throwaway database
+npm run smoke       # 49 end-to-end checks on a throwaway database
 ```
 
 `npm run reset` wipes the database, migrates and seeds again.
@@ -120,6 +120,7 @@ src/
   routes/                thin HTTP layer, one router per resource family
   utils/                 validation, passwords, tokens, geo, audit, throttle
 scripts/smoke.mjs        end-to-end permission checks
+mobile/                  Expo React Native app for phones (see mobile/README.md)
 docs/API.md              every endpoint
 ```
 

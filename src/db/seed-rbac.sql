@@ -45,7 +45,7 @@ WHERE r.key = 'student'
 INSERT OR IGNORE INTO role_permissions (role_id, permission_id)
 SELECT r.id, p.id FROM roles r, permissions p
 WHERE r.key = 'parent'
-  AND p.key IN ('children.read', 'classes.read', 'content.read', 'invoices.read');
+  AND p.key IN ('children.read', 'students.read', 'classes.read', 'content.read', 'invoices.read');
 
 INSERT OR IGNORE INTO role_permissions (role_id, permission_id)
 SELECT r.id, p.id FROM roles r, permissions p

@@ -233,6 +233,11 @@ function updateClass(actor, id, payload) {
 }
 
 function listClassStudents(actor, classId) {
+  // A class roster is staff information: the office and the teachers who take
+  // that class. A parent sees their own child, not every child in the room.
+  if (actor.scope !== 'all' && actor.scope !== 'classes') {
+    throw HttpError.forbidden('Class rosters are visible to the office and to the teachers of that class');
+  }
   getClass(actor, classId);
   return db
     .prepare(
