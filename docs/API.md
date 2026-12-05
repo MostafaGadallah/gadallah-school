@@ -30,7 +30,7 @@ Lists accept `?limit=` (max 100, default 20) and `?offset=`.
 | Method | Path                    | Who    | Notes                                     |
 | ------ | ----------------------- | ------ | ----------------------------------------- |
 | POST   | `/auth/login`           | anyone | `{ "email", "password" }` -> token + user |
-| GET    | `/auth/me`              | any    | Own account plus the role-specific profile |
+| GET    | `/auth/me`              | any    | Own account, profile, plus `access: { role, role_name, scope, permissions[] }` |
 | POST   | `/auth/change-password` | any    | `{ "current_password", "new_password" }`  |
 
 ```bash

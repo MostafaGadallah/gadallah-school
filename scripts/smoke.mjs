@@ -102,6 +102,13 @@ try {
     { admin: Boolean(admin), sara: Boolean(sara), hoda: Boolean(hoda), adam: Boolean(adam), ali: Boolean(ali), hany: Boolean(hany) }
   );
 
+  const me = await call('GET', '/auth/me', { token: sara });
+  check(
+    'a signed-in account can read its own permissions',
+    me.status === 200 && Array.isArray(me.json.data.access.permissions) && me.json.data.access.permissions.includes('content.manage'),
+    me.json && me.json.data && me.json.data.access
+  );
+
   // --- reference data ------------------------------------------------------
   const classes = (await call('GET', '/classes', { token: admin })).json.data;
   const classA = classes.find((c) => c.name === 'Grade 10 - A');

@@ -59,8 +59,22 @@ router.post(
   })
 );
 
+// The app asks who it is talking to at start-up: the profile, plus the role,
+// scope and permissions the server will actually enforce, so the interface can
+// hide what this account may not do instead of guessing from a role name.
 router.get('/me', authenticate, (req, res) => {
-  res.json({ data: users.getUser(req.actor, req.actor.userId) });
+  const profile = users.getUser(req.actor, req.actor.userId);
+  res.json({
+    data: {
+      ...profile,
+      access: {
+        role: req.actor.roleKey,
+        role_name: req.actor.roleName,
+        scope: req.actor.scope,
+        permissions: [...req.actor.permissions].sort()
+      }
+    }
+  });
 });
 
 router.post(

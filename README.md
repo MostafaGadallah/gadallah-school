@@ -12,7 +12,7 @@ cp .env.example .env
 npm run migrate     # tables + the baseline roles and permissions
 npm run seed        # demo school so you can click around
 npm start           # http://localhost:4000
-npm run smoke       # 46 end-to-end checks on a throwaway database
+npm run smoke       # 47 end-to-end checks on a throwaway database
 ```
 
 `npm run reset` wipes the database, migrates and seeds again.
