@@ -86,7 +86,7 @@ export function MoreScreen() {
           <View style={styles.perms}>
             {me.access.permissions.map((permission) => (
               <Text key={permission} style={styles.perm}>
-                {permission}
+                {permission === '*' ? 'everything' : permission}
               </Text>
             ))}
           </View>
